@@ -48,7 +48,7 @@ Remember to stay in character and reference the world lore above when relevant. 
         'content-type': 'application/json'
       },
       body: JSON.stringify({
-        model: 'claude-haiku-4-20250514',
+        model: 'claude-3-5-haiku-20241022',
         max_tokens: 300,
         system: systemPrompt,
         messages: messages
