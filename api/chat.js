@@ -1,16 +1,17 @@
 export default async function handler(req, res) {
-  // Only allow POST requests
-  if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Method not allowed' });
-  }
-
-  // Enable CORS for your game
+  // Set CORS headers for all requests
   res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST');
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
+  // Handle OPTIONS preflight request
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
+  }
+
+  // Only allow POST requests for actual API calls
+  if (req.method !== 'POST') {
+    return res.status(405).json({ error: 'Method not allowed' });
   }
 
   const { npcPersona, message, conversationHistory, lore } = req.body;
@@ -68,7 +69,7 @@ Remember to stay in character and reference the world lore above when relevant. 
 
     res.status(200).json({ 
       reply: reply,
-      usage: data.usage // Optional: track token usage
+      usage: data.usage
     });
 
   } catch (error) {
